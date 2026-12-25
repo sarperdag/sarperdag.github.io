@@ -1,0 +1,92 @@
+/* The title colours come from the portrait: shirt, leaves, dry leaves, skin and the violet reflection in the glasses. */
+:root {
+  color-scheme: light;
+  --bg: #f5f8ff;
+  --text: #1a2412;
+  --blue: #2c55c9;
+  --green: #4f7015;
+  --ochre: #946000;
+  --terracotta: #b8472a;
+  --violet: #6b46b8;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.125rem/1.6 "Familjen Grotesk", ui-rounded, system-ui, sans-serif;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a, button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+a:hover, button:hover { text-decoration-thickness: 4px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+
+button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+
+.page { max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.portrait img { width: 9rem; border-radius: 1rem; }
+
+main { margin-top: 1.5rem; }
+section { margin-top: 3.5rem; }
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(3.25rem, 7.2vw, 6rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.studio h2 { color: var(--blue); }
+.before h2 { color: var(--green); }
+.press h2 { color: var(--ochre); }
+.talks h2 { color: var(--terracotta); }
+.hello h2 { color: var(--violet); }
+
+p { max-width: 38rem; margin: 0 0 1rem; text-wrap: pretty; }
+
+.lead {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 38rem;
+  margin: 1.75rem 0;
+}
+
+@media (min-width: 800px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: clamp(2.5rem, 7vw, 6rem);
+    padding: clamp(3rem, 9vh, 6rem) 3rem 6rem;
+  }
+  .portrait { grid-column: 2; grid-row: 1; }
+  .portrait img { position: sticky; top: 3rem; width: 100%; }
+  main { grid-column: 1; grid-row: 1; margin-top: 0; }
+}
